@@ -1,16 +1,19 @@
 class Solution {
     public boolean isPalindrome(int x) {
-        int reversed = 0;
-        int original = x;
-        while(x>0){
-            int digit = x % 10;
-            reversed = reversed*10 + digit;
-            x = x/10;
+        int reverse = 0;
 
+        int number;
+        if ( x > 0){
+            number = x;
         }
-        return original == reversed;
-        //second
-        
-        
+        else{
+            number = -x;
+        }
+        while (number != 0){
+            int last = number % 10;
+            reverse = reverse*10 + last;
+            number/=10;
+        }
+        return (x == reverse);
     }
 }
